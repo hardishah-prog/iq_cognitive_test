@@ -38,7 +38,7 @@ class TestService:
             raise
 
         queue = Queue('default', connection=self.redis)
-        queue.enqueue(generate_test_questions_job, str(test.id), str(difficulty))
+        queue.enqueue(generate_test_questions_job, str(test.id), difficulty.value)
         return test.id
 
     def _check_rate_limit(self, user_id: uuid.UUID) -> None:
